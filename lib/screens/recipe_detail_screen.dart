@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/recipe.dart';
@@ -25,9 +24,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     const accentAmber = Color(0xFFFFB300);
 
     if (recipe == null) {
-      return const Scaffold(
-        body: Center(child: Text('No recipe selected')),
-      );
+      return const Scaffold(body: Center(child: Text('No recipe selected')));
     }
 
     return Scaffold(
@@ -45,7 +42,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   errorBuilder: (context, error, stackTrace) => Container(
                     height: 320,
                     color: Colors.amber.shade100,
-                    child: const Center(child: Icon(Icons.broken_image, size: 50)),
+                    child: const Center(
+                      child: Icon(Icons.broken_image, size: 50),
+                    ),
                   ),
                 ),
                 Positioned.fill(
@@ -63,9 +62,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                     ),
                   ),
                 ),
-               SafeArea(
+                SafeArea(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -77,16 +79,14 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                             onPressed: () => Navigator.of(context).pop(),
                           ),
                         ),
-                       
                       ],
                     ),
                   ),
                 ),
-                
               ],
             ),
           ),
- SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: Transform.translate(
               offset: const Offset(0, -20),
               child: Container(
@@ -103,34 +103,46 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                         GestureDetector(
                           onTap: () => setState(() => isInstructionTab = true),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 20,
+                              vertical: 10,
+                            ),
                             decoration: BoxDecoration(
-                              color: isInstructionTab ? accentAmber : Colors.grey.shade100,
+                              color: isInstructionTab
+                                  ? accentAmber
+                                  : Colors.grey.shade100,
                               borderRadius: BorderRadius.circular(24),
                             ),
                             child: Text(
-                              lang == AppLanguage.en ? "Thel's Instruction" : 'သဲသဲလေးရဲ့ချက်နည်း',
+                              lang == AppLanguage.en
+                                  ? " Instruction"
+                                  : 'ချက်နည်း',
                               style: TextStyle(
-                                color: isInstructionTab ? Colors.black : Colors.grey.shade700,
+                                color: isInstructionTab
+                                    ? Colors.black
+                                    : Colors.grey.shade700,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
                               ),
                             ),
                           ),
                         ),
-                     
+
                         const Spacer(),
                         IconButton(
                           icon: const Icon(Icons.language_rounded, size: 20),
                           onPressed: () {
-                            ref.read(languageProvider.notifier).state =
-                                lang == AppLanguage.en ? AppLanguage.mm : AppLanguage.en;
+                            ref
+                                .read(languageProvider.notifier)
+                                .state = lang == AppLanguage.en
+                                ? AppLanguage.mm
+                                : AppLanguage.en;
                           },
                         ),
                       ],
                     ),
                     const SizedBox(height: 28),
- ListView.builder(
+                    ListView.builder(
                       itemCount: recipe.steps.length,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -141,7 +153,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                         return Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                           Column(
+                            Column(
                               children: [
                                 Container(
                                   width: 14,
@@ -162,24 +174,30 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                             const SizedBox(width: 16),
                             Expanded(
                               child: Padding(
-                                padding: EdgeInsets.only(bottom: isLast ? 0 : 32),
+                                padding: EdgeInsets.only(
+                                  bottom: isLast ? 0 : 32,
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       'Step ${step.stepNumber}',
-                                      style: theme.textTheme.titleMedium?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black87,
-                                      ),
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.black87,
+                                          ),
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      lang == AppLanguage.en ? step.instructionEn : step.instructionMm,
-                                      style: theme.textTheme.bodyMedium?.copyWith(
-                                        height: 1.5,
-                                        color: Colors.grey.shade800,
-                                      ),
+                                      lang == AppLanguage.en
+                                          ? step.instructionEn
+                                          : step.instructionMm,
+                                      style: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                            height: 1.5,
+                                            color: Colors.grey.shade800,
+                                          ),
                                     ),
                                     const SizedBox(height: 12),
                                     VoiceAudioMiniPlayer(

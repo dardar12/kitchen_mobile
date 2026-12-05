@@ -32,7 +32,7 @@ class RecipeListScreen extends ConsumerWidget {
             ),
             const SizedBox(width: 12),
             Text(
-              lang == AppLanguage.en ? "Thel's Kitchen" : 'သဲသဲ Kitchen',
+              lang == AppLanguage.en ? "My Kitchen" : 'My Kitchen',
               style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thels_kitchen/screens/anniversary_unlock_screen.dart';
+import 'package:thels_kitchen/screens/recipe_list_screen.dart';
 import '../models/recipe.dart';
 import '../providers/recipe_providers.dart';
 
@@ -10,7 +10,7 @@ class LandingScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    const heroImagePath = 'assets/images/img_validation_screen.png';
+    const heroImagePath = 'assets/images/img_landing.png';
 
     final lang = ref.watch(languageProvider);
     final themeMode = ref.watch(themeModeProvider);
@@ -66,22 +66,22 @@ class LandingScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 32),
               Text(
-                "Thel Thel Lyy's Kitchen.",
+                "My Kitchen.",
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.primary,
                     ),
               ),
               const SizedBox(height: 12),
-              Text(
-                lang == AppLanguage.en
-                    ? 'This app is made for you by Thel Thel, Mg Mg. Check out the recipes, there are audio files too, hehe 😂! Thel carefully took notes and wrote this just for my sweet heart.'
-                    : 'ဒီ app က မောင်မောင့်အတွက် သဲသဲရေးထားပေးတာကွာ။ မောင်မောင် ဟင်းချက်နည်းတွေ ကြည့်ကြည့်။ သဲသဲ audio file လဲပါတယ်မောင်မောင် ။ ဟဲဟဲ 😂 သဲသဲသေချာ note ထုတ်ပြီး ချစ်ဆုံးလေးအတွက် ရေးထားတာ',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: isDark ? Colors.white : Colors.black,
-                      height: 1.5,
-                    ),
-              ),
+            Text(
+  lang == AppLanguage.en
+      ? 'Explore delicious, easy-to-follow recipes with step-by-step instructions and audio guides.'
+      : 'အဆင့်ဆင့် ချက်ပြုတ်နည်းများနှင့် အသံလမ်းညွှန်များပါဝင်သော အရသာရှိသည့် ဟင်းချက်နည်းများကို လေ့လာကြည့်ရှုနိုင်ပါသည်။',
+  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+        color: isDark ? Colors.white : Colors.black,
+        height: 1.5,
+      ),
+),
               const Spacer(),
               SizedBox(
                 width: double.infinity,
@@ -97,7 +97,7 @@ class LandingScreen extends ConsumerWidget {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const AnniversaryUnlockScreen(),
+                        builder: (_) => const RecipeListScreen(),
                       ),
                     );
                   },
